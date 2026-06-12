@@ -1,17 +1,20 @@
 # Electromagnetic Calculator
 
-A small C++ console application that models basic electric and magnetic field calculations using object-oriented programming.
+A small C++ console application that models basic electric and magnetic field calculations using object-oriented programming and an interactive menu.
 
-This project demonstrates how physics formulas can be wrapped in reusable C++ classes while also showing core language features such as inheritance, dynamic memory management, operator overloading, and formatted console output.
+This project demonstrates how physics formulas can be wrapped in reusable C++ classes while also showing core language features such as inheritance, value-based data storage, operator overloading, input validation, and formatted console output.
 
 ## Features
 
 - Represents electric and magnetic fields as 3D vector quantities
+- Provides a menu-driven command-line interface
+- Accepts user input for charges, currents, distances, and vector components
 - Calculates electric field strength using Coulomb's law
 - Calculates magnetic field strength around a current-carrying wire
 - Computes vector magnitudes
 - Supports addition of field vectors through overloaded `+` operators
 - Prints field values with overloaded stream output operators
+- Validates numeric input and rejects non-positive distances
 
 ## Concepts Demonstrated
 
@@ -19,11 +22,12 @@ This project demonstrates how physics formulas can be wrapped in reusable C++ cl
 - Inheritance through a shared `Field` base class
 - Constructors and destructors
 - Protected and private class members
-- Dynamic memory allocation with `new` and `delete[]`
+- `std::array` for fixed-size vector storage
 - Operator overloading
 - Friend functions
+- Input validation and exception handling
 - Mathematical modeling with physics constants
-- Console-based program flow
+- Menu-driven console program flow
 
 ## Project Structure
 
@@ -31,7 +35,7 @@ This project demonstrates how physics formulas can be wrapped in reusable C++ cl
 main.cpp
 ```
 
-The application is currently implemented as a single C++ source file.
+The application is currently implemented as a single C++ source file with a README for project documentation.
 
 ## Class Overview
 
@@ -91,14 +95,19 @@ On Windows PowerShell:
 
 ## Example Output
 
-The program prints vector magnitudes, calculated electric and magnetic field strengths, and the sum of two electric field vectors.
+The program displays an interactive menu and prints calculated electric fields, magnetic fields, or vector sums based on the user's selection.
 
 ```text
-Magnitude: 100005
-Electric Field at 0.1m: 1.79751e+06 N/C
-Magnitude: 0.0001
-Magnetic Field at 0.05m: 2e-05 T
-Sum of Electric Fields: Electric Field: [30000, 50000, 70000] Magnitude: 91104.3 N/C
+Electromagnetic Calculator
+1. Calculate electric field
+2. Calculate magnetic field
+3. Add two electric field vectors
+4. Add two magnetic field vectors
+5. Exit
+Choose an option: 1
+Charge in coulombs: 0.000002
+Distance in meters: 0.1
+Electric field at 0.1 m: 1.79751e+06 N/C
 ```
 
 ## Portfolio Notes
@@ -107,9 +116,12 @@ This project is intended as a compact demonstration of combining scientific comp
 
 ## Possible Future Improvements
 
-- Replace manual dynamic memory with `std::array<double, 3>`
-- Add input validation for distance values
-- Support user-entered charges, currents, and distances
 - Add unit tests for field calculations
 - Separate the classes into header and implementation files
 - Expand the calculator to support additional electromagnetic formulas
+- Add a graphical user interface
+
+## Planning
+
+- [GitHub Issue Backlog](ISSUES.md)
+- [Project Roadmap](ROADMAP.md)
